@@ -22,20 +22,22 @@ Requires=teamcity-storage-init.service postgres.service
 [Service]
 Restart=always
 TimeoutStartSec=600
+TimeoutStopSec=120
 
 [Install]
 WantedBy=multi-user.target
 
 [Container]
-Image=docker.io/jetbrains/teamcity-server:2026.1.2
+Image=docker.io/jetbrains/teamcity-server:2026.1.3
 ContainerName=teamcity
 Network=host
 AutoUpdate=registry
 Pull=newer
+StopTimeout=90
 
 Environment=TZ=Pacific/Auckland
 Environment=X_TEAMCITY_SERVER_MEM_OPTS=-Xms1024m -Xmx4500m -XX:ReservedCodeCacheSize=640m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:+UnlockExperimentalVMOptions -XX:+UseContainerSupport
-
+Environment=TEAMCITY_HTTPS_PROXY_ENABLED=true
 
 Volume=/var/lib/teamcity/data:/data/teamcity_server/datadir:Z
 Volume=/var/lib/teamcity/logs:/opt/teamcity/logs:Z

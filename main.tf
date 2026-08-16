@@ -51,6 +51,9 @@ module "olive" {
   //      - with the mapping name 'teamcity-data'
   //      - with a directory '/droplet/data/jetbrains-teamcity-data' or where ever there is disk
   //
+  //  The directory is backed by a ZFS volume. To set the quota on the storage:
+  //         zfs set quota=<size>G droplet/141-olive-jetbrains-teamcity-data
+  //
   directories = [
     {
       name = "teamcity-data"
