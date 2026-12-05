@@ -28,7 +28,7 @@ TimeoutStopSec=120
 WantedBy=multi-user.target
 
 [Container]
-Image=docker.io/jetbrains/teamcity-server:2026.2.2
+Image=docker.io/jetbrains/teamcity-server:2026.3
 ContainerName=teamcity
 Network=host
 AutoUpdate=registry
